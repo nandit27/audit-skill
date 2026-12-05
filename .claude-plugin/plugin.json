@@ -1,0 +1,8 @@
+{
+  "name": "product-audit",
+  "version": "1.0.0",
+  "description": "Evidence-first product audits: test a live app or AI feature, mark up screenshots with red boxes, numbered markers and arrows, and deliver a severity-ranked PDF report.",
+  "author": { "name": "nandit27" },
+  "license": "MIT",
+  "keywords": ["audit", "qa", "screenshots", "report", "pdf", "ux", "ai-evaluation"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "product-audit",
+  "owner": { "name": "nandit27" },
+  "plugins": [
+    {
+      "name": "product-audit",
+      "source": "./",
+      "description": "Evidence-first product audits with annotated screenshots and a PDF report."
+    }
+  ]
+}

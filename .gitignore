@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+audits/
+**/pages/
+*.boxes.json
+auth.json

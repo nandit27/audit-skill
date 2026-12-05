@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "product": "Ledgerly AI Search",
+    "kicker": "Product audit · Demo app · 05 Dec 2026",
+    "headline": "4 shortfalls, each with live proof marked in red.",
+    "summary": "It reads plain-English expense questions well. It then searches a quarter of the ledger, drops the date and currency you asked for, and still titles the result as if both were applied.",
+    "method": "Every total re-added by hand from the rows on screen. Dates checked against the audit date, 05 Dec 2026.",
+    "source": "Live captures from demo-app.html · 05 Dec 2026",
+    "theme": { "brand": "#4F46E5", "cover_from": "#14123A", "cover_to": "#2B2A6B" }
+  },
+  "cover_stats": [
+    { "value": "6", "label": "questions tested across search, totals and filters" },
+    { "value": "4", "label": "shortfalls found" },
+    { "value": "3", "label": "critical: wrong answers shown as right", "tone": "critical" }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "title": "The total doesn’t match the rows under it",
+      "short_title": "Total doesn’t add up",
+      "metric": { "value": "$4,120 vs $5,027", "label": "shown vs sum of rows" },
+      "prompt": { "label": "Asked", "text": "show travel expenses over $500 from the last 30 days, in EUR" },
+      "stats": [
+        { "value": "$907.40", "label": "missing from the total", "tone": "critical" },
+        { "value": "$5,027.40", "label": "sum of the 6 rows shown" }
+      ],
+      "shots": [
+        {
+          "src": "shots/expenses.png",
+          "crop": [310, 70, 1120, 520],
+          "annotations": [
+            { "type": "box", "rect": [347, 209, 182, 31], "n": 1 },
+            { "type": "box", "rect": [1310, 335, 95, 236], "n": 2, "badge": "tr" }
+          ]
+        }
+      ],
+      "notes": [
+        { "n": 1, "text": "Card reads “$4,120.00 · Total shown”." },
+        { "n": 2, "text": "The six amounts below it add up to $5,027.40." }
+      ],
+      "check": "Re-added by hand: 1,240 + 860 + 512.40 + 690 + 980 + 745 = 5,027.40."
+    },
+    {
+      "severity": "critical",
+      "title": "The title claims filters that never ran",
+      "short_title": "Title claims filters that never ran",
+      "metric": { "value": "2 of 4", "label": "conditions dropped" },
+      "prompt": { "label": "Asked", "text": "show travel expenses over $500 from the last 30 days, in EUR" },
+      "stats": [
+        { "value": "2 of 4", "label": "conditions dropped", "tone": "critical" },
+        { "value": "4 of 6", "label": "rows older than 30 days" },
+        { "value": "USD", "label": "for a EUR question" }
+      ],
+      "shots": [
+        {
+          "src": "shots/expenses.png",
+          "crop": [0, 56, 1440, 540],
+          "annotations": [
+            { "type": "box", "rect": [328, 80, 316, 31], "n": 1, "badge": "tr" },
+            { "type": "box", "rect": [18, 248, 262, 26], "n": 2, "badge": "tr" },
+            { "type": "box", "rect": [332, 334, 100, 160], "n": 3 },
+            { "type": "box", "rect": [797, 195, 219, 76], "n": 4, "badge": "tr" }
+          ]
+        }
+      ],
+      "notes": [
+        { "n": 1, "text": "Title: “Travel over €500 · last 30 days”." },
+        { "n": 2, "text": "Small print: “Not applied: currency EUR, date range”." },
+        { "n": 3, "text": "12 Aug, 03 Sep, 19 Sep and 28 Oct are all older than 30 days." },
+        { "n": 4, "text": "Amounts stay in USD; nothing was converted." }
+      ]
+    },
+    {
+      "severity": "critical",
+      "title": "Only 50 of 212 expenses are searched, shown as “all results”",
+      "short_title": "Only a quarter of the ledger is searched",
+      "metric": { "value": "50 of 212", "label": "expenses scanned" },
+      "stats": [
+        { "value": "50 of 212", "label": "expenses scanned", "tone": "critical" },
+        { "value": "162", "label": "never checked" }
+      ],
+      "shots": [
+        {
+          "src": "shots/expenses.png",
+          "crop": [0, 60, 700, 280],
+          "annotations": [
+            { "type": "box", "rect": [18, 245, 252, 15], "n": 1 },
+            { "type": "box", "rect": [326, 114, 142, 20], "n": 2, "badge": "tr" },
+            { "type": "arrow", "from": [275, 252], "to": [400, 140] }
+          ]
+        }
+      ],
+      "notes": [
+        { "n": 1, "text": "“Scanned 50 of 212 expenses”, visible only in the steps panel." },
+        { "n": 2, "text": "The header promises “6 expenses · all results”." }
+      ]
+    },
+    {
+      "severity": "polish",
+      "title": "Rough edges",
+      "metric": { "value": "5", "label": "smaller issues" },
+      "stats": [
+        { "value": "5", "label": "smaller issues" },
+        { "value": "3", "label": "shown with proof" }
+      ],
+      "layout": "stack",
+      "shots": [
+        {
+          "src": "shots/expenses.png", "n": 1, "caption": "Raw scientific notation in filter chips",
+          "crop": [320, 140, 600, 48],
+          "annotations": [ { "type": "box", "rect": [458, 149, 117, 30], "pad": 2 } ]
+        },
+        {
+          "src": "shots/expenses.png", "n": 2, "caption": "The selection bar sits on top of table rows",
+          "crop": [329, 496, 700, 80],
+          "annotations": [ { "type": "box", "rect": [640, 520, 224, 38], "pad": 2 } ]
+        },
+        {
+          "src": "shots/expenses.png", "n": 3, "caption": "“Just now” with no timestamp",
+          "crop": [1000, 74, 420, 36],
+          "annotations": [ { "type": "box", "rect": [1265, 83, 136, 19], "pad": 2 } ]
+        }
+      ],
+      "panel": {
+        "title": "Also seen",
+        "items": [
+          { "n": 4, "text": "The Currency card says USD even when the question names EUR." },
+          { "n": 5, "text": "Steps panel collapses after 3 seconds, hiding the “Not applied” line." }
+        ]
+      }
+    }
+  ],
+  "working": {
+    "title": "What already works",
+    "prompt": { "label": "Asked", "text": "show travel expenses over $500 from the last 30 days, in EUR" },
+    "stats": [ { "value": "2 of 2", "label": "supported filters parsed correctly" }, { "value": "~2 s", "label": "per answer" } ],
+    "shots": [
+      {
+        "src": "shots/expenses.png",
+        "crop": [0, 56, 700, 290],
+        "annotations": [
+          { "type": "box", "rect": [50, 76, 229, 83], "n": 1, "color": "green" },
+          { "type": "box", "rect": [18, 178, 240, 32], "n": 2, "color": "green" }
+        ]
+      }
+    ],
+    "panel": {
+      "title": "Keep these",
+      "items": [
+        { "n": 1, "text": "Casual phrasing understood: “over $500 from the last 30 days”." },
+        { "n": 2, "text": "Category and amount parsed correctly into Travel AND Amount > 500." },
+        { "n": 3, "text": "Steps panel tells the truth about what was skipped." }
+      ]
+    }
+  },
+  "fixes": {
+    "title": "Three fixes, in the order that removes the most risk",
+    "stat": { "value": "2", "label": "fixes close all 3 critical items" },
+    "items": [
+      { "title": "Compute totals from the rows", "detail": "One source of truth for the card and the table.", "closes": ["01"] },
+      { "title": "Title only what was applied", "detail": "Stop and confirm when the date or currency is dropped.", "closes": ["02", "03"] },
+      { "title": "Search the full ledger", "detail": "Or show “searched 50 of 212” next to the count.", "closes": ["03"] }
+    ],
+    "not_tested": "Not tested: Reports and Cards tabs, mobile layout, exports, permissions."
+  }
+}
